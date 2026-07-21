@@ -9,6 +9,8 @@ import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 
 import static org.junit.jupiter.api.Assertions.*;
+import bookstore.services.AutomotiveService;
+import bookstore.services.StorefrontTransactionService;
 
 class AppTest {
 
@@ -44,7 +46,17 @@ class AppTest {
 
         InMemoryListRepository repository = new InMemoryListRepository();
 
-        App app = new App(repository) {
+        StorefrontTransactionService storefrontService =
+                new StorefrontTransactionService(repository);
+
+        AutomotiveService automotiveService =
+                new AutomotiveService(repository);
+
+        App app = new App(
+                repository,
+                storefrontService,
+                automotiveService
+        ) {
             @Override
             public void populate() {
             }
